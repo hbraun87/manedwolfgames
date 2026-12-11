@@ -13,8 +13,13 @@ visit http://localhost:8000 (the 404 page needs a server).
 
 ## Domain
 
-Live at https://www.manedwolfgames.com (custom domain set 2026-12-11; `CNAME` holds it).
-DNS is at Squarespace Domains: `www` is a CNAME to `hbraun87.github.io`, and the bare
-domain has GitHub Pages' four A records (185.199.108-111.153). The domain is verified in
-GitHub (account Settings → Pages); keep the `_github-pages-challenge-hbraun87` TXT record.
-Leave the Google email records (MX, SPF, DKIM, site verification) alone.
+Live at https://www.manedwolfgames.com (`CNAME` holds it). DNS is at Squarespace Domains:
+
+- `www` is a CNAME to `hbraun87.github.io`; GitHub serves it with its own certificate.
+- The bare `manedwolfgames.com` uses Squarespace domain forwarding (Website → Domain
+  forwarding): `@` → `https://www.manedwolfgames.com`, temporary (302), paths kept.
+  Squarespace manages its A records; do not add GitHub A records while it is on.
+- The domain is verified in GitHub (account Settings → Pages); keep the
+  `_github-pages-challenge-hbraun87` TXT record.
+- Leave the Google email records (MX, SPF, DKIM, site verification) alone, and never
+  click Squarespace's "Update DNS records" / Squarespace Defaults, which would replace `www`.
