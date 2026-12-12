@@ -246,6 +246,10 @@ p { margin: 0 0 1em; }
 
 .steam-widget { margin-top: 36px; border: 0; width: 100%; max-width: 646px; height: 190px; }
 
+/* Long-form text pages (privacy) */
+.prose h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); }
+.prose h2 { font-size: 1.2rem; letter-spacing: .04em; text-transform: none; margin-top: 2em; }
+
 /* ---------- Footer ---------- */
 
 .site-footer {
