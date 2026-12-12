@@ -159,7 +159,16 @@
         <span class="eyebrow">Out now</span>
         <h2>Play Arithal</h2>
         <p>Available on Steam for Windows.</p>
-        <iframe class="steam-widget" src="https://store.steampowered.com/widget/1626930/" title="Arithal on Steam" loading="lazy"></iframe>
+        <!-- Steam's box sets Valve cookies, so it only loads after the visitor asks for it. -->
+        <div class="steam-consent" id="steam-box">
+          <img src="../img/arithal/og-image.jpg" alt="" width="920" height="430" loading="lazy">
+          <div class="steam-consent-body">
+            <h3>Arithal on Steam</h3>
+            <p>See the current price and buy without leaving this page. The box loads from Steam
+              (Valve), which may set cookies. <a href="../privacy/">Privacy</a></p>
+            <button type="button" class="btn btn-ghost" id="steam-load">Show the Steam box</button>
+          </div>
+        </div>
         <div class="btn-row" style="justify-content:center;margin-top:24px">
           <a class="btn btn-primary" href="https://store.steampowered.com/app/1626930/">Steam store page</a>
           <a class="btn btn-ghost" href="https://discord.gg/Kptnqk3AW5">Join the Discord</a>
@@ -196,6 +205,15 @@
       box.showModal();
     }));
     box.addEventListener('click', () => box.close());
+
+    // Load Steam's store box only when the visitor clicks for it.
+    document.getElementById('steam-load').addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.className = 'steam-widget';
+      frame.src = 'https://store.steampowered.com/widget/1626930/';
+      frame.title = 'Arithal on Steam';
+      document.getElementById('steam-box').replaceWith(frame);
+    });
   </script>
 </body>
 </html>
